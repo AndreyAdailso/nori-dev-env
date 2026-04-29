@@ -1,0 +1,17 @@
+services:
+  nori-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        UID: 1000
+        GID: 971
+    container_name: nori-dev
+    volumes:
+      - .:/home/developer/nori-project
+    network_mode: "host"
+    privileged: true
+    tty: true
+    stdin_open: true
+    environment:
+      - TERM=xterm-256color
