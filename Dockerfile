@@ -43,6 +43,16 @@ RUN add-apt-repository ppa:ubuntu-toolchain-r/test && \
     update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 20 && \
     rm -rf /var/lib/apt/lists/*
 
+# Install Nokia asn1c tool (needed for E2AP / E2SM-KPM v3 ASN.1 compilation)
+RUN git clone https://github.com/nokia/asn1c.git /tmp/asn1c && \
+    cd /tmp/asn1c && \
+    autoreconf -iv && \
+    ./configure && \
+    make -j$(nproc) && \
+    make install && \
+    ldconfig && \
+    rm -rf /tmp/asn1c
+
 # Create user with matching UID and GID to ensure host permission compatibility
 RUN groupadd -g $GID developer || groupmod -g $GID $(getent group $GID | cut -d: -f1) || true && \
     useradd -m -u $UID -g $GID -s /bin/bash developer || useradd -m -g $GID -s /bin/bash developer || true && \
